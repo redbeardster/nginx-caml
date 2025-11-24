@@ -1,0 +1,16 @@
+(library
+ (name plugins)
+ (modules
+   plugin
+   register
+   add_header_parsing
+   host_spoofing
+   ssl_stapling
+   ssi
+   method_override
+   referrer_policy
+   valid_referers
+   http_splitting
+   add_header_redefinition
+ )
+ (libraries yojson str unix))

@@ -1,0 +1,57 @@
+(executable
+ (name main)
+ (public_name gixy)
+ (libraries
+   yojson
+   cmdliner
+   str
+   unix
+   plugins
+   dependencies
+   config
+   output
+   utils
+ )
+ (preprocess (pps ppx_deriving.show))
+ (modules
+   main
+   warnings
+   auditor
+   ast
+   (:standard \ parser.parser parser.lexer)
+ ))
+
+(executable
+ (name test_parser)
+ (modules test_parser)
+ (libraries yojson str unix plugins dependencies config)
+ (preprocess (pps ppx_deriving.show)))
+
+(executable
+ (name test_plugins)
+ (modules test_plugins)
+ (libraries yojson str unix plugins dependencies config))
+
+(executable
+ (name test_dependencies)
+ (modules test_dependencies)
+ (libraries yojson str unix plugins dependencies config))
+
+(executable
+ (name test_more_plugins)
+ (modules test_more_plugins)
+ (libraries yojson str unix plugins dependencies config))
+
+(rule
+ (targets parser.ml parser.mli)
+ (deps parser.mly)
+ (action (run menhir --explain %{deps})))
+
+(rule
+ (targets lexer.ml)
+ (deps lexer.mll)
+ (action (run ocamllex %{deps})))
+
+(install
+ (section bin)
+ (files (main.exe as gixy)))

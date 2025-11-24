@@ -1,0 +1,4 @@
+(library
+ (name dependencies)
+ (modules dependency_checker conflict_checker)
+ (libraries yojson str unix))

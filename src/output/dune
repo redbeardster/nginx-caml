@@ -1,0 +1,4 @@
+(library
+ (name output)
+ (modules json_output)
+ (libraries yojson str unix))
